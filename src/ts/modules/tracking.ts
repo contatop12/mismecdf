@@ -1,5 +1,8 @@
-/** Eventos de conversão no dataLayer (lidos pelo GTM quando houver consentimento). */
+import { consentState } from './cookies';
+
+/** Eventos de conversão no dataLayer; não são enviados se o visitante recusou os cookies. */
 export function track(event: string, params: Record<string, unknown> = {}) {
+  if (consentState() === 'denied') return;
   const w = window as unknown as { dataLayer: unknown[] };
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event, ...params });
