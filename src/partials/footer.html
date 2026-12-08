@@ -1,0 +1,34 @@
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__about">
+      <a class="brand brand--light" href="/" aria-label="MISMECDF — página inicial">
+        <svg class="brand__mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F07224"/><stop offset="1" stop-color="#C0332A"/></linearGradient></defs><ellipse cx="256" cy="258" rx="250" ry="140" transform="rotate(-14 256 258)" fill="url(#mg-f)"/><circle cx="186" cy="170" r="33" fill="#fff"/><circle cx="320" cy="170" r="33" fill="#fff"/><path d="M148 332 L166 240 L246 314 L314 240 L350 336" fill="none" stroke="#fff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand__text"><span class="brand__name">MISMECDF</span><span class="brand__sub">Movimento Integrado de Saúde Comunitária do Distrito Federal</span></span>
+      </a>
+      <p>ONG sem fins lucrativos, desde 2002 formando terapeutas comunitários e realizando Rodas de Terapia Comunitária Integrativa gratuitas em Brasília, no Entorno e on-line.</p>
+      <p class="footer__abratecom">Polo formador filiado à <a href="{{site.abratecom}}" target="_blank" rel="noopener">ABRATECOM</a>.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Rodapé">
+      <h2 class="footer__title">Navegue</h2>
+      <ul><li><a href="/">Início</a></li><x-nav></x-nav></ul>
+    </nav>
+    <div class="footer__contact">
+      <h2 class="footer__title">Visite ou chame</h2>
+      <x-nap></x-nap>
+      <ul class="footer__social">
+        <li><a href="{{site.social.instagram}}" target="_blank" rel="noopener" aria-label="Instagram"><x-icon name="instagram"></x-icon></a></li>
+        <li><a href="{{site.social.facebook}}" target="_blank" rel="noopener" aria-label="Facebook"><x-icon name="facebook"></x-icon></a></li>
+        <li><a href="{{site.social.youtube}}" target="_blank" rel="noopener" aria-label="YouTube"><x-icon name="youtube"></x-icon></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>© {{year}} {{site.legalName}}. Todos os direitos reservados.</p>
+    <ul class="footer__legal">
+      <li><a href="/politica-de-privacidade/">Política de privacidade</a></li>
+      <li><a href="/termos-de-uso/">Termos de uso</a></li>
+      <li><button type="button" class="linkish" data-cookie-open>Preferências de cookies</button></li>
+    </ul>
+    <p class="footer__credit">Desenvolvido por <a href="https://p12digital.com.br/" target="_blank" rel="noopener">P12 Digital</a></p>
+  </div>
+</footer>

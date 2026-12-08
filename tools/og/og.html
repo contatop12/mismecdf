@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  Arte Open Graph (1200×630) das páginas. Para regerar:
+    1. MISMEC_DIST=. PORT=4398 npx tsx build/dev.ts --preview   (serve a raiz do projeto)
+    2. abra http://127.0.0.1:4398/tools/og/og.html?p=<slug> numa janela 1200×630
+    3. salve a captura em src/assets/og/<slug>.png (o build converte para JPEG)
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Young Serif'; src: url('../../src/assets/fonts/young-serif.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Next'; src: url('../../src/assets/fonts/atkinson-next.woff2') format('woff2-variations'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { background: #fffdfa; color: #1b2340; font-family: 'Atkinson Next', sans-serif; position: relative; }
+.art { position: absolute; right: -40px; top: 40px; width: 600px; height: 600px; }
+.art::before { content: ''; position: absolute; inset: 22% 10% 8%; border-radius: 50%; background: #f6efe7; transform: scaleY(.56) translateY(34%); }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.art.photo { right: 40px; top: 70px; width: 470px; height: 470px; }
+.art.photo::before { display: none; }
+.art.photo img { object-fit: contain; filter: drop-shadow(0 24px 30px rgb(27 35 64 / .2)); rotate: 3deg; }
+.copy { position: absolute; left: 72px; top: 64px; width: 600px; height: 502px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand svg { width: 76px; height: 76px; }
+.brand b { font-size: 34px; font-weight: 800; color: #c0332a; letter-spacing: .02em; display: block; line-height: 1; }
+.brand span { font-size: 17px; color: #5a6178; }
+h1 { font-family: 'Young Serif', serif; font-weight: 400; font-size: 62px; line-height: 1.08; letter-spacing: -.01em; margin-top: auto; }
+p { font-size: 25px; line-height: 1.35; color: #5a6178; margin-top: 18px; }
+.dots { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; display: flex; }
+.dots i { flex: 1; }
+</style>
+</head>
+<body>
+<div class="art" id="art"><img id="img" alt=""></div>
+<div class="copy">
+  <div class="brand">
+    <svg viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F07224"/><stop offset="1" stop-color="#C0332A"/></linearGradient></defs><ellipse cx="256" cy="258" rx="250" ry="140" transform="rotate(-14 256 258)" fill="url(#g)"/><circle cx="186" cy="170" r="33" fill="#fff"/><circle cx="320" cy="170" r="33" fill="#fff"/><path d="M148 332 L166 240 L246 314 L314 240 L350 336" fill="none" stroke="#fff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>MISMECDF</b><span>Saúde comunitária no Distrito Federal</span></div>
+  </div>
+  <h1 id="t"></h1>
+  <p id="s"></p>
+</div>
+<div class="dots"><i style="background:#e2531b"></i><i style="background:#d63a6b"></i><i style="background:#3b6fd1"></i><i style="background:#f2b43a"></i><i style="background:#2e9e73"></i><i style="background:#7c55b8"></i></div>
+<script>
+const R = '../../src/assets/img/roda-terapia-comunitaria-3d.png';
+const pages = {
+  home: ['Curso e Rodas de Terapia Comunitária Integrativa', 'ONG em Brasília desde 2002', R],
+  curso: ['Curso de Terapia Comunitária Integrativa', '240 h/a · híbrido · até 10 meses', R],
+  rodas: ['Rodas de TCI gratuitas, presenciais e on-line', 'Brasília, Entorno e on-line', '../../src/assets/img/roda-de-terapia-comunitaria-no-parque.png'],
+  tci: ['O que é Terapia Comunitária Integrativa?', 'Origem, pilares e como funciona a roda', R],
+  'quem-somos': ['Quem somos', 'ONG sem fins lucrativos, fundada em 2002', '../../src/assets/img/sede-mismecdf-asa-sul-polaroide.png'],
+  voluntario: ['Seja voluntário ou associado', 'Ajude a formar quem cuida da comunidade', R],
+  contato: ['Contato e como chegar', 'SEPS 705/905 · Asa Sul · Brasília', '../../src/assets/img/sede-mismecdf-asa-sul-polaroide.png'],
+};
+const [t, s, img] = pages[new URLSearchParams(location.search).get('p') || 'home'];
+document.getElementById('t').innerHTML = t.replace(/on-line/g, '<span style="white-space:nowrap">on-line</span>');
+document.getElementById('s').textContent = s;
+document.getElementById('img').src = img;
+if (img !== R) document.getElementById('art').classList.add('photo');
+</script>
+</body>
+</html>

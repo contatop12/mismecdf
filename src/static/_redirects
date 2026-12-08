@@ -1,0 +1,24 @@
+# URLs antigas do WordPress → novas (301)
+/ola-mundo/                 /                                             301
+/ola-mundo                  /                                             301
+/feed/                      /                                             301
+/feed                       /                                             301
+/comments/feed/             /                                             301
+/sitemap_index.xml          /sitemap.xml                                  301
+/page-sitemap.xml           /sitemap.xml                                  301
+/post-sitemap.xml           /sitemap.xml                                  301
+/category-sitemap.xml       /sitemap.xml                                  301
+/author-sitemap.xml         /sitemap.xml                                  301
+/wp-sitemap.xml             /sitemap.xml                                  301
+/curso-de-tci/              /curso-de-terapia-comunitaria-integrativa/    301
+/curso/                     /curso-de-terapia-comunitaria-integrativa/    301
+/rodas/                     /rodas-de-terapia-comunitaria-integrativa/    301
+/rodas-de-tci/              /rodas-de-terapia-comunitaria-integrativa/    301
+/voluntario/                /seja-voluntario/                             301
+/seja-um-voluntario/        /seja-voluntario/                             301
+/tci/                       /o-que-e-terapia-comunitaria-integrativa/     301
+
+# Regras com curinga (por último)
+/category/*                 /                                             301
+/author/*                   /                                             301
+/2022/*                     /                                             301

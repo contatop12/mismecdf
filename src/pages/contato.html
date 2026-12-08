@@ -1,0 +1,55 @@
+<!---
+path: /contato/
+title: Contato e endereço do MISMECDF na Asa Sul, Brasília
+description: Fale com o MISMECDF pelo WhatsApp (61) 99651-2782 ou pelo formulário. Sede na SEPS 705/905, Asa Sul, Brasília. Atendimento de segunda a sexta, das 14h às 18h.
+type: contact
+og: contato
+ogAlt: Contato do MISMECDF
+priority: 0.8
+breadcrumb: [["Contato"]]
+--->
+<section class="page-hero">
+  <div class="wrap page-hero__in">
+    <x-breadcrumbs></x-breadcrumbs>
+    <h1>Contato e como chegar</h1>
+    <p class="lead answer">O MISMECDF fica na SEPS 705/905, no Centro Empresarial Mont Blanc, na Asa Sul, em Brasília. O atendimento é de segunda a sexta, das 14h às 18h, e o WhatsApp é (61) 99651-2782.</p>
+    <div class="actions">
+      <a class="btn btn--wa" data-wa="geral" href="#"><x-icon name="whatsapp"></x-icon>Chamar no WhatsApp</a>
+      <a class="btn btn--ghost" href="{{site.maps.directions}}" target="_blank" rel="noopener"><x-icon name="navigation"></x-icon>Traçar rota</a>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" aria-labelledby="form-title">
+  <div class="wrap split split--contact">
+    <div class="prose">
+      <h2 id="form-title">Envie uma mensagem</h2>
+      <p>Deixe seu recado que retornamos o mais breve possível. Para contribuir com a ONG, indique na mensagem como gostaria de ajudar.</p>
+      <x-nap></x-nap>
+    </div>
+    <div class="card-form">
+      <x-contact-form></x-contact-form>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" aria-labelledby="mapa-title">
+  <div class="wrap split split--photo-right">
+    <div class="prose">
+      <h2 id="mapa-title">Como chegar</h2>
+      <p>A sede fica no <strong>Centro Empresarial Mont Blanc</strong>, na SEPS 705/905, Conjunto B, Loja T-09, na Asa Sul. Procure a vitrine com o adesivo de pessoas coloridas de mãos dadas.</p>
+      <x-map></x-map>
+    </div>
+    <figure class="photo-frame">
+      <x-img src="fachada-mismecdf-centro-empresarial-mont-blanc.jpg" alt="Fachada de vidro da sede do MISMECDF, com o nome da ONG no alto e o adesivo de pessoas coloridas de mãos dadas" sizes="(min-width: 900px) 40vw, 90vw" widths="480,720,960,1280"></x-img>
+      <figcaption>A fachada da sede, na Asa Sul.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 id="faq-title">Perguntas frequentes</h2>
+    <x-faq set="ong:0,roda:1,curso:4"></x-faq>
+  </div>
+</section>

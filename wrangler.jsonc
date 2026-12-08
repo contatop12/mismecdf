@@ -1,0 +1,33 @@
+/**
+ * Cloudflare Workers — site estático (Workers Static Assets) + Worker mínimo só para /api/*.
+ * Páginas, CSS, JS e imagens saem direto dos arquivos estáticos, sem executar código.
+ *
+ * Deploy:  npm run deploy   (roda `npm run build` → ./dist e publica)
+ *
+ * Formulário de contato → webhook (n8n, Make, Zapier...). Segredos (NÃO vão para o git):
+ *   npx wrangler secret put CONTACT_WEBHOOK_URL     URL que recebe o JSON do formulário
+ *   npx wrangler secret put CONTACT_WEBHOOK_TOKEN   (opcional) enviado como "Authorization: Bearer <token>"
+ * Sem o webhook configurado, o formulário oferece o envio da mesma mensagem pelo WhatsApp.
+ */
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mismecdf",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Anti-spam do formulário: no máximo 5 envios por minuto por IP
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }],
+  "observability": { "enabled": true },
+  "keep_vars": true,
+  // URL de teste <nome>.<subdominio>.workers.dev (com X-Robots-Tag: noindex no _headers).
+  // O domínio mismecdf.com.br continua no WordPress até a virada ser pedida: aí entra "routes" ou "custom_domain".
+  "workers_dev": true,
+  "preview_urls": true
+}

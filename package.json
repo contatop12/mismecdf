@@ -1,0 +1,37 @@
+{
+  "name": "mismecdf-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site estático do MISMECDF — HTML, CSS e TypeScript, publicado no Cloudflare Workers.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx build/dev.ts",
+    "build": "tsx build/build.ts",
+    "preview": "tsx build/dev.ts --preview",
+    "check": "tsx build/check.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
+    "cf:dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:check": "wrangler deploy --dry-run && npm run check"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
+    "@types/html-minifier-terser": "^7.0.2",
+    "@types/node": "^26.6.11",
+    "cheerio": "^1.2.0",
+    "esbuild": "^0.28.2",
+    "html-minifier-terser": "^7.2.0",
+    "lightningcss": "^1.33.0",
+    "lucide-static": "^1.88.0",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.40.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.171.1"
+  }
+}

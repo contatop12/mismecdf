@@ -1,0 +1,20 @@
+<header class="header" data-header>
+  <div class="wrap header__in">
+    <a class="brand" href="/" aria-label="MISMECDF — página inicial">
+      <svg class="brand__mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F07224"/><stop offset="1" stop-color="#C0332A"/></linearGradient></defs><ellipse cx="256" cy="258" rx="250" ry="140" transform="rotate(-14 256 258)" fill="url(#mg-h)"/><circle cx="186" cy="170" r="33" fill="#fff"/><circle cx="320" cy="170" r="33" fill="#fff"/><path d="M148 332 L166 240 L246 314 L314 240 L350 336" fill="none" stroke="#fff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand__text"><span class="brand__name">MISMECDF</span><span class="brand__sub">Saúde comunitária no DF</span></span>
+    </a>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <ul class="nav__list"><x-nav></x-nav></ul>
+      <ul class="nav__social">
+        <li><a href="{{site.social.instagram}}" target="_blank" rel="noopener" aria-label="Instagram do MISMECDF"><x-icon name="instagram"></x-icon></a></li>
+        <li><a href="{{site.social.facebook}}" target="_blank" rel="noopener" aria-label="Facebook do MISMECDF"><x-icon name="facebook"></x-icon></a></li>
+        <li><a href="{{site.social.youtube}}" target="_blank" rel="noopener" aria-label="Canal do MISMECDF no YouTube"><x-icon name="youtube"></x-icon></a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--wa btn--sm header__cta" data-wa="geral" href="#" aria-label="Fale conosco pelo WhatsApp"><x-icon name="whatsapp"></x-icon><span>Fale conosco</span></a>
+    <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="sr-only">Abrir menu</span><x-icon name="menu" class="ic-open"></x-icon><x-icon name="x" class="ic-close"></x-icon>
+    </button>
+  </div>
+</header>
