@@ -14,10 +14,25 @@ const json = (data: unknown, status = 200) =>
 
 const clean = (v: unknown, max: number) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
 
+const sameHost = (a: string, b: string) => {
+  try {
+    return new URL(a).host === new URL(b).host;
+  } catch {
+    return false; // Origin: null ou ilegível
+  }
+};
+
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'gbraid', 'wbraid'];
+const cleanUtm = (v: unknown) => {
+  const out: Record<string, string> = {};
+  if (v && typeof v === 'object') for (const k of UTM_KEYS) { const x = (v as Record<string, unknown>)[k]; if (typeof x === 'string' && x.trim()) out[k] = clean(x, 200); }
+  return out;
+};
+
 async function contato(req: Request, env: Env) {
   if (req.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
   const origin = req.headers.get('Origin');
-  if (origin && new URL(origin).host !== new URL(req.url).host) return json({ ok: false, error: 'origin' }, 403);
+  if (origin && !sameHost(origin, req.url)) return json({ ok: false, error: 'origin' }, 403);
 
   const ip = req.headers.get('CF-Connecting-IP') ?? 'anon';
   if (env.LIMITER && !(await env.LIMITER.limit({ key: ip })).success) return json({ ok: false, error: 'rate' }, 429);
@@ -38,6 +53,9 @@ async function contato(req: Request, env: Env) {
     assunto: clean(body.assunto, 80),
     mensagem: clean(body.mensagem, 2000),
     pagina: clean(body.pagina, 300),
+    utm: cleanUtm(body.utm),
+    landing: clean(body.landing, 300),
+    referrer: clean(body.referrer, 300),
     enviadoEm: new Date().toISOString(),
     origem: 'site mismecdf.com.br',
   };

@@ -5,6 +5,7 @@ import { initHeader } from './modules/header';
 import { initReveal } from './modules/reveal';
 import { initCookies } from './modules/cookies';
 import { initTracking } from './modules/tracking';
+import { captureAttribution } from './modules/attribution';
 
 declare global {
   const __GTM_ID__: string;
@@ -14,6 +15,7 @@ declare global {
 const has = (sel: string) => document.querySelector(sel) !== null;
 const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
 
+captureAttribution();
 initHeader();
 initReveal();
 initCookies(__GTM_ID__);

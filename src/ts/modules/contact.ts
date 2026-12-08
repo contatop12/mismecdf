@@ -3,6 +3,7 @@
  * Se o envio pelo site não estiver disponível, oferece mandar a mesma mensagem pelo WhatsApp.
  */
 import { track } from './tracking';
+import { getAttribution } from './attribution';
 
 const WA = '5561996512782';
 
@@ -46,8 +47,9 @@ export function initContact() {
         form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
         return;
       }
-      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const data = Object.fromEntries(new FormData(form)) as Record<string, unknown> & Record<string, string>;
       data.pagina = location.pathname;
+      Object.assign(data, getAttribution());
       btn.disabled = true;
       show('info', '<p>Enviando…</p>');
       try {
