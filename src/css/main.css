@@ -391,7 +391,7 @@
 
 /* ---------- Animações ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__ring { animation: spin 90s linear infinite; }
+  .hero__ring { animation: spin 40s linear infinite; }
   .hero__roda { animation: float 7s ease-in-out infinite; }
   .hero__roda img { transform: translate(var(--tx, 0), var(--ty, 0)); transition: transform .6s var(--ease); }
   .js .hero__copy > * { animation: rise .9s var(--ease) both; }
