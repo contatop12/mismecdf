@@ -4,6 +4,7 @@
  */
 import { track } from './tracking';
 import { getAttribution } from './attribution';
+import { telefoneBrasileiro } from '../../../worker/antispam';
 
 const WA = '5561996512782';
 
@@ -33,7 +34,7 @@ export function initContact() {
         if (bad) errors.push(msg);
       };
       mark(field('nome'), field('nome').value.trim().length < 2, 'Informe seu nome.');
-      mark(field('telefone'), field('telefone').value.replace(/\D/g, '').length < 10, 'Informe um celular com DDD.');
+      mark(field('telefone'), !telefoneBrasileiro(field('telefone').value), 'Confira o celular: informe DDD e número válidos.');
       const email = field('email').value.trim();
       mark(field('email'), !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), 'Confira o e-mail ou deixe o campo em branco.');
       return errors;

@@ -2,6 +2,8 @@
  * Worker do MISMECDF: só /api/* passa por aqui (run_worker_first). O resto é Static Assets.
  *   POST /api/contato  → valida o formulário e repassa para CONTACT_WEBHOOK_URL (n8n, Make...)
  */
+import { telefoneBrasileiro, temLink } from './antispam';
+
 export interface Env {
   ASSETS: Fetcher;
   LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> };
@@ -59,8 +61,15 @@ async function contato(req: Request, env: Env) {
     enviadoEm: new Date().toISOString(),
     origem: 'site mismecdf.com.br',
   };
-  if (data.nome.length < 2 || data.telefone.replace(/\D/g, '').length < 10) return json({ ok: false, error: 'invalid' }, 422);
+  if (data.nome.length < 2 || !telefoneBrasileiro(data.telefone)) return json({ ok: false, error: 'invalid' }, 422);
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return json({ ok: false, error: 'invalid' }, 422);
+
+  // Link no que o visitante digita (nome, assunto, mensagem) é spam: descarta com o mesmo "ok" das outras armadilhas.
+  // Não vale para e-mail, página, landing, referrer e utm, que podem ter URL de verdade.
+  if (temLink([data.nome, data.assunto, data.mensagem].join(' '))) {
+    console.warn(`contato: descartado, link no texto (${req.headers.get('CF-IPCountry') ?? '?'})`);
+    return json({ ok: true });
+  }
 
   // Sem webhook configurado: o navegador oferece o envio pelo WhatsApp com a mesma mensagem.
   if (!env.CONTACT_WEBHOOK_URL) return json({ ok: false, fallback: 'whatsapp' }, 503);
